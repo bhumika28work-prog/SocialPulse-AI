@@ -1,0 +1,26 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.env
+.env.*
+!.env.example
+*.log
+.pytest_cache/
+.ruff_cache/
+coverage/
+*.egg-info/
+.DS_Store
+
+# Frontend dependencies and build files
+node_modules/
+dist/
+build/
+.vercel/
+

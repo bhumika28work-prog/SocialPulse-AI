@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pandas
+numpy
+scikit-learn
+python-multipart
+pydantic-settings
+python-dotenv
+sqlalchemy
+psycopg[binary]
+openpyxl
+xlrd
+google-genai
+httpx
+nltk

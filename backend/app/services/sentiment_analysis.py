@@ -41,19 +41,28 @@ def _get_vader_analyzer() -> Any:
             "'python -m pip install -r requirements.txt'."
         ) from error
 
+    # Check both the backend nltk_data directory and
+    # the virtual environment nltk_data directory.
+    backend_data = Path(__file__).resolve().parents[2] / "nltk_data"
     environment_data = Path(sys.prefix) / "nltk_data"
-    environment_data_path = str(environment_data)
 
-    if environment_data.exists() and environment_data_path not in nltk.data.path:
-        nltk.data.path.insert(0, environment_data_path)
+    for data_directory in (backend_data, environment_data):
+        data_directory_path = str(data_directory)
+
+        if (
+            data_directory.exists()
+            and data_directory_path not in nltk.data.path
+        ):
+            nltk.data.path.insert(0, data_directory_path)
 
     try:
         return SentimentIntensityAnalyzer()
+
     except LookupError as error:
         raise RuntimeError(
-            "The NLTK VADER lexicon is missing. From the backend folder, run "
-            "'.\\.venv\\Scripts\\python.exe -m nltk.downloader vader_lexicon "
-            "-d .\\.venv\\nltk_data'."
+            "The NLTK VADER lexicon is missing. The application checked "
+            "the backend nltk_data and virtual environment nltk_data folders. "
+            "Make sure vader_lexicon is downloaded during deployment."
         ) from error
 
 
@@ -191,4 +200,5 @@ def analyze_audience_comments(dataset: pd.DataFrame) -> dict[str, Any]:
 
         "comments": comments,
     }
+
 
